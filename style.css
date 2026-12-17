@@ -1,0 +1,177 @@
+
+
+
+/* Time Capsule Cards */
+
+#capsulesList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+.capsule-card {
+    background: linear-gradient(145deg, #29204f, #17152e);
+    border: 1px solid #d4af37;
+    border-radius: 18px;
+    padding: 25px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.capsule-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(212, 175, 55, 0.25);
+}
+
+.capsule-card h2 {
+    color: #f5d778;
+    margin-bottom: 15px;
+}
+
+.capsule-card h3 {
+    color: #e8c75a;
+}
+
+.capsule-card p {
+    line-height: 1.6;
+    color: #e0ddef;
+}
+
+.photo-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.photo-gallery img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #d4af37;
+}
+
+/* My Time Capsules Page */
+
+.capsules-container {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+.capsules-container h1 {
+    color: #f5c76b;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.capsules-container > p {
+    color: #d0c9e8;
+    margin-bottom: 35px;
+}
+
+#capsuleList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.capsule-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(245, 199, 107, 0.5);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.capsule-card:hover {
+    transform: translateY(-6px);
+}
+
+.capsule-card h2 {
+    color: #f5c76b;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.capsule-card p {
+    color: #eeeaf8;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.capsules-container a {
+    display: inline-block;
+    color: #1b1530;
+    background: #f5c76b;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 8px;
+}
+
+.capsules-container a:hover {
+    background: #ffe09a;
+}
+
+/* Mobile Responsive Design */
+
+* {
+    box-sizing: border-box;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 600px) {
+
+    .capsules-container {
+        width: auto;
+        margin: 25px 12px;
+        padding: 18px 12px;
+    }
+
+    .capsules-container h1 {
+        font-size: 28px;
+    }
+
+    #capsuleList {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .capsule-card {
+        padding: 18px;
+    }
+
+    .capsules-container a {
+        display: inline-block;
+        margin: 10px 5px;
+    }
+
+    input,
+    textarea,
+    button {
+        max-width: 100%;
+    }
+}
+body {
+    background: #100d2b !important;
+    color: white !important;
+    font-family: Arial, sans-serif !important;
+}
+
+h1 {
+    color: #f5c76b !important;
+}

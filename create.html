@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Time Capsule</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="about">
+        <h2>Create Your Time Capsule</h2>
+
+        <p>Write a message for your future self.</p>
+
+        <form id="capsuleForm">
+
+            <input type="text" id="name"
+                placeholder="Your Name" required>
+
+            <textarea id="message"
+                placeholder="Write your message..."
+                required></textarea>
+
+                <label for="photos">Upload Your Memories 📸</label>
+
+<input
+    type="file"
+    id="photos"
+    accept="image/*"
+    multiple
+>
+            <label for="openDate">
+                When should your capsule open?
+            </label>
+
+            <input type="date" id="openDate" required>
+
+<label for="photo">Add a Memory Photo (Optional)</label>
+<input type="file" id="photo" accept="image/*">
+
+
+            <button type="submit" class="main-button">
+                Create My Capsule
+            </button>
+
+        </form>
+
+        <p id="result"></p>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

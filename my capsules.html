@@ -1,0 +1,132 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Time Capsules</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="capsules-container">
+        <h1>My Time Capsules</h1>
+        <p>Your memories, saved for the future.</p>
+
+        <div id="capsuleList"></div>
+
+        <a href="create.html">Create Another Capsule</a>
+        <br><br>
+        <a href="index.html">Back to Home</a>
+    </main>
+
+    
+<script>
+    const capsuleList = document.getElementById("capsuleList");
+
+    let capsules = JSON.parse(
+        localStorage.getItem("myTimeCapsules") || "[]"
+    );
+
+    const oldCapsule = localStorage.getItem("myTimeCapsule");
+
+    if (capsules.length === 0 && oldCapsule) {
+        const previous = JSON.parse(oldCapsule);
+        if (previous) capsules.push(previous);
+    }
+
+    if (capsules.length === 0) {
+        capsuleList.textContent = "No capsules saved yet. Create your first one!";
+    } else {
+        const today = new Date();
+
+        const todayString = [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, "0"),
+            String(today.getDate()).padStart(2, "0")
+        ].join("-");
+
+        capsules.forEach(function(capsule, index) {
+            const card = document.createElement("div");
+            card.className = "capsule-card";
+
+            const heading = document.createElement("h2");
+            heading.textContent = "Capsule " + (index + 1) + ": " + capsule.name;
+
+            const date = document.createElement("p");
+            date.textContent = "Opening Date: " + capsule.openDate;
+
+            card.appendChild(heading);
+            card.appendChild(date);
+
+            if (capsule.openDate && capsule.openDate <= todayString) {
+                const status = document.createElement("p");
+                status.textContent = "🔓 Your capsule is unlocked!";
+
+                const message = document.createElement("p");
+                message.textContent = capsule.message;
+
+                card.appendChild(status);
+                card.appendChild(message);
+            }
+            // Display the saved photo
+if (capsule.photo) {
+    const photo = document.createElement("img");
+
+    photo.src = capsule.photo;
+    photo.alt = "My memory photo";
+    photo.style.width = "100%";
+    photo.style.borderRadius = "12px";
+    photo.style.marginTop = "15px";
+
+    card.appendChild(photo);
+}
+            else {
+                const status = document.createElement("p");
+                status.textContent = "🔒 This capsule is still locked.";
+
+                const info = document.createElement("p");
+                info.textContent = "Your memory will be revealed on its opening date.";
+
+                card.appendChild(status);
+                card.appendChild(info);
+            }
+
+// Create Delete button
+const deleteButton = document.createElement("button");
+
+deleteButton.textContent = "Delete Capsule";
+deleteButton.className = "delete-capsule-btn";
+
+deleteButton.addEventListener("click", function() {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this capsule?"
+    );
+
+    if (confirmDelete) {
+        capsules.splice(index, 1);
+
+        localStorage.setItem(
+            "myTimeCapsules",
+            JSON.stringify(capsules)
+        );
+
+        localStorage.removeItem("myTimeCapsule");
+
+        card.remove();
+    }
+});
+
+card.appendChild(deleteButton);
+
+            capsuleList.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
